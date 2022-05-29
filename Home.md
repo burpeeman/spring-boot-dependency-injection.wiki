@@ -15,3 +15,11 @@ These are two interfaces. The applicationContext extends the BeanFactory interfa
 **Supporting documents to understand the topic further:**
 1. https://www.geeksforgeeks.org/spring-ioc-container/
 2. https://www.baeldung.com/spring-application-context
+
+### [Commit](https://github.com/burpeeman/spring-boot-dependency-injection/commit/d0598bc0f479cf78c6a4f8de8cbe31cce9b8b58b)
+
+Added a simple controller with the @controller annotation in this commit.
+
+The SpringApplication's run method will provide the instance of the applicationContext. Demonstrated getting an object of the MySampleController class without creating an oject of it. The oject was created by the applicationContext, we just asked for the reference from the applicationContext.
+
+Also printed the implementation of the applicationContext we are using in this commit(There are 3 types of applicationContexts as explained in the docs above)
