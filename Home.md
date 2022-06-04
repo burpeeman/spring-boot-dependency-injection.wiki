@@ -48,4 +48,19 @@ The dependency we ask spring to inject has to be a spring managed component/Bean
 
 In the MessageController class, even though we have created dependency of Message interface, the concrete implementations of that interface are annotated with `@Components` because spring components can only be concreate classes and not interfaces. It will be decided at run-time which implementation of Message interface will be injected by spring.
 
-We have created dependency on Message interface in the MessageController and not on the concreate class because ideally we create dependencies to interfaces and not to  concrete class(this is due to design specification. If we wanted to, we can create dependency on concrete classes also). This is also as per Dependency Inversion and open/close principle of SOLID principles.
+We have created dependency on Message interface in the MessageController and not on the concreate class because ideally we create dependencies to interfaces and not to concrete class(this is due to design specification. If we wanted to, we can create dependency on concrete classes also). This is also as per Dependency Inversion and open/close principle of SOLID principles.
+
+#### Ways to decide which implementation will be injected at run-time ####
+1. `@Qualifers`: This annotation is used to decide which implementation will of the dependency will have to be injected. 
+
+#### [commit](https://github.com/burpeeman/spring-boot-dependency-injection/commit/84aee3d2cd3dc4c953cbb295617b28e25590cdd6) ####
+In this commit, Greeting service has 2 implementations so we have to define which impl will be injected in GreetingController class. `@Qualifer` informs which implementation has to be added. Qualifer is the name of the impl class.
+
+In this commit both the impl have a name defined along with the `@Components` which is the name by which these Beans will be refered to in spring framework. If we are creating a Qualifer, this will be the Bean name defined with the `@Components`.
+
+2. `@Primary`: If there is no Qualifer or both the impls of a interface or if 2 impls have the same bean name. The impl marked with `@Primary` will get picked up. In the above commit, both impls of Greetings interface have the same bean name. Since one is marked as @Primary, it will get picked up.
+
+#### Note: #### @Qualifer takes presedence over @Primary
+
+3. `@Profile`: We can create profiles for each impl and the active profile is picked up. As in the above both impls of the Greetings interface have profiles and the active profile is marked in the application.properties file.
+One of the profiles can also be marked as the default so in case there is no active profile, the default porfile is picked.
