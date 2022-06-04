@@ -4,7 +4,7 @@
 
 ### SOLID principles: https://www.freecodecamp.org/news/solid-principles-explained-in-plain-english/ ###
 
-### Spring context
+## Spring context ##
 Also called application context. It is a type of spring IOC container. **What is a Spring IOC container?** The container is responsible for instanciating objects, configuring their dependencies and managing their entire lifecycle. 
 The spring IOC container indetifies which objects to manage by annotations, xml config files and java code.
 
@@ -26,7 +26,7 @@ The SpringApplication's run method will provide the instance of the applicationC
 
 Also printed the implementation of the applicationContext we are using in this commit(There are 3 types of applicationContexts as explained in the docs above)
 
-### Dependency Injection ###
+## Dependency Injection ##
 
 Intro: https://www.freecodecamp.org/news/a-quick-intro-to-dependency-injection-what-it-is-and-when-to-use-it-7578c84fa88f/
 
