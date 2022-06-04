@@ -2,6 +2,8 @@
 ## Created this project to understand the concepts of dependency injection
 
 
+SOLID principles: https://www.freecodecamp.org/news/solid-principles-explained-in-plain-english/
+
 ### Spring context
 Also called application context. It is a type of spring IOC container. **What is a Spring IOC container?** The container is responsible for instanciating objects, configuring their dependencies and managing their entire lifecycle. 
 The spring IOC container indetifies which objects to manage by annotations, xml config files and java code.
