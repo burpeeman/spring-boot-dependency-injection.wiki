@@ -60,7 +60,7 @@ In this commit both the impl have a name defined along with the `@Components` wh
 
 2. `@Primary`: If there is no Qualifer or both the impls of a interface or if 2 impls have the same bean name. The impl marked with `@Primary` will get picked up. In the above commit, both impls of Greetings interface have the same bean name. Since one is marked as @Primary, it will get picked up.
 
-####Note:#### @Qualifer takes presedence over @Primary
+###Note:### @Qualifer takes presedence over @Primary
 
 3. `@Profile`: We can create profiles for each impl and the active profile is picked up. As in the above both impls of the Greetings interface have profiles and the active profile is marked in the application.properties file.
 One of the profiles can also be marked as the default so in case there is no active profile, the default porfile is picked.
