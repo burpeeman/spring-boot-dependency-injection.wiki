@@ -5,8 +5,8 @@
 ### SOLID principles: https://www.freecodecamp.org/news/solid-principles-explained-in-plain-english/ ###
 
 ## Spring context ##
-Also called application context. It is a type of spring IOC container. **What is a Spring IOC container?** The container is responsible for instanciating objects, configuring their dependencies and managing their entire lifecycle. 
-The spring IOC container indetifies which objects to manage by annotations, xml config files and java code.
+Also called application context. It is a type of spring IOC container. **What is a Spring IOC container?** The container is responsible for instantiating objects, configuring their dependencies and managing their entire lifecycle. 
+The spring IOC container identifies which objects to manage by annotations, xml config files and java code.
 
 **Types of spring IOC containers**
 1. BeanFactory
@@ -22,7 +22,7 @@ These are two interfaces. The applicationContext extends the BeanFactory interfa
 
 Added a simple controller with the @controller annotation in this commit.
 
-The SpringApplication's run method will provide the instance of the applicationContext. Demonstrated getting an object of the MySampleController class without creating an oject of it. The oject was created by the applicationContext, we just asked for the reference from the applicationContext.
+The SpringApplication's run method will provide the instance of the applicationContext. Demonstrated getting an object of the MySampleController class without creating an object of it. The object was created by the applicationContext, we just asked for the reference from the applicationContext.
 
 Also printed the implementation of the applicationContext we are using in this commit(There are 3 types of applicationContexts as explained in the docs above)
 
@@ -34,7 +34,7 @@ In Dependency Injection, the creation of object is not the responsible of the cl
 
 #### Types of Dependency Injection ####
 Dependency can be injected in three ways:
-1. Through construtor
+1. Through constructor
 2. Through the setter method
 3. Through the field property
 
@@ -58,9 +58,36 @@ In this commit, Greeting service has 2 implementations so we have to define whic
 
 In this commit both the impl have a name defined along with the `@Components` which is the name by which these Beans will be refered to in spring framework. If we are creating a Qualifer, this will be the Bean name defined with the `@Components`.
 
-2. `@Primary`: If there is no Qualifer or both the impls of a interface or if 2 impls have the same bean name. The impl marked with `@Primary` will get picked up. In the above commit, both impls of Greetings interface have the same bean name. Since one is marked as @Primary, it will get picked up.
+2. `@Primary`: If there is no Qualifier or both the impls of an interface or if 2 impls have the same bean name. The impl marked with `@Primary` will get picked up. In the above commit, both impls of Greetings interface have the same bean name. Since one is marked as @Primary, it will get picked up.
 
-###Note:### @Qualifer takes presedence over @Primary
+###Note:### @Qualifer takes precedence over @Primary
 
 3. `@Profile`: We can create profiles for each impl and the active profile is picked up. As in the above both impls of the Greetings interface have profiles and the active profile is marked in the application.properties file.
-One of the profiles can also be marked as the default so in case there is no active profile, the default porfile is picked.
+One of the profiles can also be marked as the default so in case there is no active profile, the default profile is picked.
+
+### Spring framework configuration ###
+The spring beans can be configured in 3 ways
+1. XML config
+2. Java based config
+3. Java annotations
+
+#### Spring bean annotations: #### there are 5 annotations which can be used to configure a class as a bean.
+1. @Component
+2. @Controller
+3. @Service
+4. @Respository
+5. @RestController
+
+These are class level annotations to define a bean. These classes are detected `Component Scan` and once detected, an instance is created of this class and brought in the spring context.
+
+`@Component` is the parent parent annotation and the rest are child annotations. However, functionally there is not much difference between the child annotations.
+
+All annotations can be used inter - changeably and are mostly used to define the intent of that class.
+
+Together these annotations are called `spring stereotypes`
+
+### ComponentScan ###
+Scans for classes which have been marked by the spring stereoType annotations. ComponentScan is a feature of spring framework and not spring boot. We have to configure the packages where ComponentScan will scan for beans. By default, springBoot has configured ComponentScan to check for beans in package which the class with @SpringBootApplication annotation is present. It will also check in all sub-packages in this package.
+
+We can configure the ComponentScan to check in other packages. In [commit](https://github.com/burpeeman/spring-boot-dependency-injection/commit/ea742b70bf62fa1d420ec96db4a415d13506c683) the main class with the `@SpringBootApplication` annotation we have created another annotation `@ComponentScan` and passed all the packages where ComponentScan should scan for Beans.
+
