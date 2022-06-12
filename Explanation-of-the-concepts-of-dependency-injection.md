@@ -91,3 +91,7 @@ Scans for classes which have been marked by the spring stereoType annotations. C
 
 We can configure the ComponentScan to check in other packages. In [commit](https://github.com/burpeeman/spring-boot-dependency-injection/commit/ea742b70bf62fa1d420ec96db4a415d13506c683) the main class with the `@SpringBootApplication` annotation we have created another annotation `@ComponentScan` and passed all the packages where ComponentScan should scan for Beans.
 
+### External Properties ###
+Defined a `.properties` file under resources folder with key-value pair. Under javaConfig file define `@PropertySource` annotation and passed the `classpath:fileName` as a string. This will add the .properties file under resources to the classPath in the .jar file and load the values in the spring context.
+
+In the message Bean created as part of commit, Added the `@Value` annotation and passed the key from the key-value pair in the .properties file created. During run-time, spring will replace this key with the actual value from the .properties file.
