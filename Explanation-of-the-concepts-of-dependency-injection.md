@@ -95,3 +95,17 @@ We can configure the ComponentScan to check in other packages. In [commit](https
 Defined a `.properties` file under resources folder with key-value pair. Under javaConfig file define `@PropertySource` annotation and passed the `classpath:fileName` as a string. This will add the .properties file under resources to the classPath in the .jar file and load the values in the spring context.
 
 In the message Bean created as part of commit, Added the `@Value` annotation and passed the key from the key-value pair in the .properties file created. During run-time, spring will replace this key with the actual value from the .properties file.
+
+This is a spring framework concept and not spring boot concept.
+
+For spring boot, there is a default `.properties` file `application.properites` under the resources directory. This file is by default added as to the classPath and we need not pass the file name along with the `@PropertySource` annotation.
+
+### Profiles ###
+We define profiles which have set of configurations which can be used for different env. For eg. if we are connecting to a database and we have different username/password for different env(Dev, QA), we can set profiles for each env and add the configs there. Based on the env, the profile and its configs will get picked up.
+
+Naming convention for profile .properties files: `application-<envName>-.properties`
+
+Also we can add default configs in the `application.properties` file and also set which profile can get picked up under spring 'spring.profiles.active'.
+
+[Commit](https://github.com/burpeeman/spring-boot-dependency-injection/commit/54f267f12ac3d0ed2eccdb3f357b82b2cd95dd96)
+In this commit, removed the previous `message.properties` file and also removed the `@PropertySource` annotation. Added 2 profiles files and getting the message from there. Defined the active profile in the `application.properties` file.
